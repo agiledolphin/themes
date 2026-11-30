@@ -82,7 +82,7 @@
 
 | Obsidian | 版本 |
 |----------|------|
-| Lamplit（含十二套配色） | 1.12.2 |
+| Lamplit（含十二套配色） | 1.12.3 |
 
 | Typora（Lamplit + 配色，文件 `lamplit-<配色>-<变体>.css`） | 版本 |
 |--------|------|
@@ -517,6 +517,14 @@ Typora 1.14.15 无法用调试端口自动检查（不接受 `--remote-debugging
 - **产物**：`obsidian/lamplit/theme.css` 由 `178,911 B` 降至 `171,371 B`（**−7,540 B**），**0 处 `!important`**；全部 30 个 Typora CSS 文件逐字节不变，不升版本
 - **核验与全量基线刷新**：全量 30 变体（Obsidian 1.15.1）刷新 `.verify` 基线——阅读/编辑视图 **0 不一致**，Mermaid **0 问题**（仅已记录的上游 `cp-latte` 甘特图文字 2.81 低于 3:1），彩色高亮 **0 问题**，全部非上游 26 个变体对比度 `ok`
 - 同步更新 `AGENTS.md` 中的 Mermaid 与链接说明
+
+
+### 功能 — 标题间距调节与双视图精确对齐（2026-11-30，Lamplit 1.12.3）
+
+- **Style Settings 新增 `Heading Spacing`（`ll-heading-spacing`）**：提供三档预设——`Compact (Obsidian default)`、`Balanced`（默认）、`Relaxed`，同时控制 Reading View 与 Live Preview 的 H1–H6 上下间距
+- **Live Preview H1 下划线与首行对齐**：CM6 清零 `.cm-line` 的 `margin`，故改用 `padding` 控制间距，并将 H1 下划线改为 `background-image` + `background-position` 绘制（同步适配 Fuchun `rule_style = "brush"`），使下间距落在下划线下方而非文字与下划线之间；首行标题用 `:nth-child(1 of .cm-line)` 跳过 CM6 隐藏空 div，与阅读视图首行顶齐
+- **Reading View 外边距折叠修正**：清零 `.el-h1..h6 + div > :first-child` 的 `margin-block-start`，防止正文 `<p>` 的 `16px` 顶外边距吞掉标题较小的 `margin-bottom`；两视图改用 `rem` 精确公式（编辑视图 `padding-top = 阅读视图上间距 − 1.75rem 空行`，下间距等值），实测 `Balanced` 与 `Relaxed` 从 H1 到 H6 共 12 个区块双视图累计偏差仅 `3.9px`
+- Typora 无变更，不升版本；`theme.css` 保持 `0` 处 `!important`
 
 ---
 

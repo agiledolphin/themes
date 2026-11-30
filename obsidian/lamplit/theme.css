@@ -147,6 +147,22 @@ settings:
     description: Keep the note path in the header visible instead of showing it on hover
     type: class-toggle
     default: false
+  -
+    id: ll-heading-spacing
+    title: Heading Spacing
+    description: Vertical spacing above and below headings in Reading view and Live Preview
+    type: class-select
+    default: ll-heading-spacing-balanced
+    options:
+      -
+        label: Compact (Obsidian default)
+        value: ll-heading-spacing-compact
+      -
+        label: Balanced
+        value: ll-heading-spacing-balanced
+      -
+        label: Relaxed
+        value: ll-heading-spacing-relaxed
 
 */
 
@@ -2885,15 +2901,52 @@ body {
 }
 
 .markdown-source-view .cm-line.HyperMD-header-1 {
-    border-bottom: 2px solid var(--ll-gutter);
-    padding-bottom: 0.1em;
-    margin-bottom: 0.5em;
+    background-image: linear-gradient(var(--ll-gutter), var(--ll-gutter));
+    background-repeat: no-repeat;
+    background-size: 100% 2px;
+    background-position: 0 100%;
+    padding-bottom: 0.15em;
 }
-/* rule_style "brush": the H1 underline and horizontal rules as a stroke of ink that fades out.
-   border-image paints over the border, so its width and color (what both views share) stay. */
-:where(body.theme-dark.ll-fc-shengshan, body.theme-light.ll-fc-wuyong) .markdown-rendered h1,
-:where(body.theme-dark.ll-fc-shengshan, body.theme-light.ll-fc-wuyong) .markdown-source-view .cm-line.HyperMD-header-1 {
+
+/* Heading spacing (Style Settings: Heading Spacing).
+   Reading view sets --heading-spacing per level (preserving Obsidian's first-child/callout
+   resets) and clears margin-block-start on the element right after a heading wrapper so <p>'s
+   1rem top margin doesn't override smaller heading bottom margins via margin collapsing.
+   Live Preview has a 1.75rem (28px) blank line before headings, so its padding-top adds only
+   the delta above 1.75rem; H1 draws its 2px underline via background-position. */
+body:not(.ll-heading-spacing-compact) .markdown-rendered :is(.el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6) + div > :first-child { margin-block-start: 0; }
+
+body:not(.ll-heading-spacing-compact):not(.ll-heading-spacing-relaxed) .markdown-rendered h1 { --heading-spacing: 2.25rem; margin-bottom: 1.0rem; }
+body:not(.ll-heading-spacing-compact):not(.ll-heading-spacing-relaxed) .markdown-rendered h2 { --heading-spacing: 2.15rem; margin-bottom: 0.75rem; }
+body:not(.ll-heading-spacing-compact):not(.ll-heading-spacing-relaxed) .markdown-rendered h3 { --heading-spacing: 2.0rem;  margin-bottom: 0.65rem; }
+body:not(.ll-heading-spacing-compact):not(.ll-heading-spacing-relaxed) .markdown-rendered :is(h4, h5, h6) { --heading-spacing: 1.85rem; margin-bottom: 0.6rem; }
+
+body.ll-heading-spacing-relaxed .markdown-rendered h1 { --heading-spacing: 2.75rem; margin-bottom: 1.2rem; }
+body.ll-heading-spacing-relaxed .markdown-rendered h2 { --heading-spacing: 2.5rem;  margin-bottom: 0.95rem; }
+body.ll-heading-spacing-relaxed .markdown-rendered h3 { --heading-spacing: 2.25rem; margin-bottom: 0.85rem; }
+body.ll-heading-spacing-relaxed .markdown-rendered :is(h4, h5, h6) { --heading-spacing: 2.0rem;  margin-bottom: 0.75rem; }
+
+body:not(.ll-heading-spacing-compact):not(.ll-heading-spacing-relaxed) .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-1 { padding-top: 0.5rem;  padding-bottom: calc(0.25em + 2px + 1.0rem);  background-position: 0 calc(100% - 1.0rem); }
+body:not(.ll-heading-spacing-compact):not(.ll-heading-spacing-relaxed) .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-2 { padding-top: 0.4rem;  padding-bottom: 0.75rem; }
+body:not(.ll-heading-spacing-compact):not(.ll-heading-spacing-relaxed) .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-3 { padding-top: 0.25rem; padding-bottom: 0.65rem; }
+body:not(.ll-heading-spacing-compact):not(.ll-heading-spacing-relaxed) .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-4,
+body:not(.ll-heading-spacing-compact):not(.ll-heading-spacing-relaxed) .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-5,
+body:not(.ll-heading-spacing-compact):not(.ll-heading-spacing-relaxed) .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-6 { padding-top: 0.1rem;  padding-bottom: 0.6rem; }
+
+body.ll-heading-spacing-relaxed .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-1 { padding-top: 1.0rem;  padding-bottom: calc(0.25em + 2px + 1.2rem);  background-position: 0 calc(100% - 1.2rem); }
+body.ll-heading-spacing-relaxed .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-2 { padding-top: 0.75rem; padding-bottom: 0.95rem; }
+body.ll-heading-spacing-relaxed .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-3 { padding-top: 0.5rem;  padding-bottom: 0.85rem; }
+body.ll-heading-spacing-relaxed .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-4,
+body.ll-heading-spacing-relaxed .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-5,
+body.ll-heading-spacing-relaxed .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-6 { padding-top: 0.25rem; padding-bottom: 0.75rem; }
+
+body:not(.ll-heading-spacing-compact) .markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-line.HyperMD-header:nth-child(1 of .cm-line) { padding-top: 0; }
+/* rule_style "brush": the H1 underline and horizontal rules as a stroke of ink that fades out. */
+:where(body.theme-dark.ll-fc-shengshan, body.theme-light.ll-fc-wuyong) .markdown-rendered h1 {
     border-image: linear-gradient(to right, var(--ll-rule-ink), var(--ll-rule-ink) 25%, transparent) 1;
+}
+:where(body.theme-dark.ll-fc-shengshan, body.theme-light.ll-fc-wuyong) .markdown-source-view .cm-line.HyperMD-header-1 {
+    background-image: linear-gradient(to right, var(--ll-rule-ink), var(--ll-rule-ink) 25%, transparent);
 }
 :where(body.theme-dark.ll-fc-shengshan, body.theme-light.ll-fc-wuyong) .markdown-rendered hr,
 :where(body.theme-dark.ll-fc-shengshan, body.theme-light.ll-fc-wuyong) .markdown-source-view.mod-cm6 hr {
