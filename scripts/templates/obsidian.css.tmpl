@@ -302,7 +302,7 @@ body.theme-light {
  * ============================================================ */
 
 body {
-    --font-text-theme:      "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", Georgia, serif;
+    --font-text-theme:      -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", sans-serif;
     --font-interface-theme: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
     --font-monospace-theme: "JetBrains Mono", "Fira Code", "Cascadia Code", Menlo, Consolas, monospace;
     --line-height-normal:   1.75;
@@ -632,10 +632,14 @@ body.theme-light .callout[data-callout="cite"] {
     border-bottom: 1px solid {{c:gutter}};
     padding: 6px 12px;
     vertical-align: top;
+    font-variant-numeric: tabular-nums;
 }
 /* Live Preview zeroes the cell padding (higher-specificity app.css rule) and pads
    an inner .table-cell-wrapper instead — give it the same 6px 12px. */
-.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper { padding: 6px 12px; }
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+    padding: 6px 12px;
+    font-variant-numeric: tabular-nums;
+}
 .markdown-rendered th:last-child,
 .markdown-rendered td:last-child       { border-right: none; }
 .markdown-rendered tbody tr:last-child td { border-bottom: none; }
@@ -668,6 +672,22 @@ body.theme-light .callout[data-callout="cite"] {
  * ============================================================ */
 
 .markdown-rendered hr { margin: 2rem 0; }   /* thickness/color: --hr-* variables */
+
+/* ============================================================
+ * Lists (Ordered & Unordered)
+ * ============================================================ */
+
+.markdown-rendered ol > li::marker { font-variant-numeric: tabular-nums; }
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line:not(.HyperMD-task-line) .cm-formatting-list-ol {
+    display: inline-block;
+    min-width: 1.9em;
+    text-align: right;
+    padding-inline-start: 0;
+}
+.markdown-source-view.mod-cm6.is-live-preview { --list-marker-space: 0.5em; }
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line:not(.HyperMD-task-line) .cm-formatting-list-ul {
+    padding-inline-end: 0.3em;
+}
 
 /* ============================================================
  * Task List
@@ -748,13 +768,11 @@ input[type="checkbox"][data-task="X"]::before {
 .task-list-item[data-task="X"] {
     color: {{c:comment}};
     text-decoration: line-through;
-    text-decoration-color: {{c:comment}};
 }
 .cm-line[data-task="x"],
 .cm-line[data-task="X"] {
     color: {{c:comment}};
     text-decoration: line-through;
-    text-decoration-color: {{c:comment}};
 }
 
 /* ── [/] In-progress ── */
@@ -795,12 +813,10 @@ input[type="checkbox"][data-task="-"]::before {
 .task-list-item[data-task="-"] {
     color: {{c:comment}};
     text-decoration: line-through;
-    text-decoration-color: {{c:comment}};
 }
 .cm-line[data-task="-"] {
     color: {{c:comment}};
     text-decoration: line-through;
-    text-decoration-color: {{c:comment}};
 }
 
 /* ── [>] Rescheduled ── */

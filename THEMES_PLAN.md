@@ -82,7 +82,7 @@
 
 | Obsidian | 版本 |
 |----------|------|
-| Lamplit（含十二套配色） | 1.12.3 |
+| Lamplit（含十二套配色） | 1.12.4 |
 
 | Typora（Lamplit + 配色，文件 `lamplit-<配色>-<变体>.css`） | 版本 |
 |--------|------|
@@ -524,6 +524,15 @@ Typora 1.14.15 无法用调试端口自动检查（不接受 `--remote-debugging
 - **Style Settings 新增 `Heading Spacing`（`ll-heading-spacing`）**：提供三档预设——`Compact (Obsidian default)`、`Balanced`（默认）、`Relaxed`，同时控制 Reading View 与 Live Preview 的 H1–H6 上下间距
 - **Live Preview H1 下划线与首行对齐**：CM6 清零 `.cm-line` 的 `margin`，故改用 `padding` 控制间距，并将 H1 下划线改为 `background-image` + `background-position` 绘制（同步适配 Fuchun `rule_style = "brush"`），使下间距落在下划线下方而非文字与下划线之间；首行标题用 `:nth-child(1 of .cm-line)` 跳过 CM6 隐藏空 div，与阅读视图首行顶齐
 - **Reading View 外边距折叠修正**：清零 `.el-h1..h6 + div > :first-child` 的 `margin-block-start`，防止正文 `<p>` 的 `16px` 顶外边距吞掉标题较小的 `margin-bottom`；两视图改用 `rem` 精确公式（编辑视图 `padding-top = 阅读视图上间距 − 1.75rem 空行`，下间距等值），实测 `Balanced` 与 `Relaxed` 从 H1 到 H6 共 12 个区块双视图累计偏差仅 `3.9px`
+- Typora 无变更，不升版本；`theme.css` 保持 `0` 处 `!important`
+
+
+### 优化 — 列表对齐、等宽数字与冗余清理（2026-12-01，Lamplit 1.12.4）
+
+- **有序列表**：Live Preview 编号 `.cm-formatting-list-ol` 设为右对齐定宽行内块（`min-width: 1.9em`，排除任务列表），使 `1.`–`99.` 后小数点 `.` 与正文垂直对齐；Reading View 同步开启 `tabular-nums`
+- **无序列表**：Live Preview 圆点右侧增加 `padding-inline-end: 0.3em`（与阅读视图净空对齐），并同步 `--list-marker-space: 0.5em` 使 2 空格续行与列表正文对齐
+- **正文字体回退与表格 `tabular-nums`**：`--font-text-theme` 调整为 `-apple-system, BlinkMacSystemFont` 优先 + `PingFang SC` 中文回退，使 macOS 下 OpenType `tabular-nums` 真正生效；表格表头 `th` 与单元格 `td`（含编辑视图 `.table-cell-wrapper`）启用 `font-variant-numeric: tabular-nums`
+- **CSS Lint 冗余清理**：移除已完成/已取消任务列表中 4 处冗余的 `text-decoration-color: {{c:comment}}`（同规则已设 `color: {{c:comment}}`，默认即 `currentColor`）
 - Typora 无变更，不升版本；`theme.css` 保持 `0` 处 `!important`
 
 ---
