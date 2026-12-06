@@ -82,7 +82,7 @@
 
 | Obsidian | 版本 |
 |----------|------|
-| Lamplit（含十二套配色） | 1.12.4 |
+| Lamplit（含十二套配色） | 1.12.5 |
 
 | Typora（Lamplit + 配色，文件 `lamplit-<配色>-<变体>.css`） | 版本 |
 |--------|------|
@@ -533,6 +533,12 @@ Typora 1.14.15 无法用调试端口自动检查（不接受 `--remote-debugging
 - **无序列表**：Live Preview 圆点右侧增加 `padding-inline-end: 0.3em`（与阅读视图净空对齐），并同步 `--list-marker-space: 0.5em` 使 2 空格续行与列表正文对齐
 - **正文字体回退与表格 `tabular-nums`**：`--font-text-theme` 调整为 `-apple-system, BlinkMacSystemFont` 优先 + `PingFang SC` 中文回退，使 macOS 下 OpenType `tabular-nums` 真正生效；表格表头 `th` 与单元格 `td`（含编辑视图 `.table-cell-wrapper`）启用 `font-variant-numeric: tabular-nums`
 - **CSS Lint 冗余清理**：移除已完成/已取消任务列表中 4 处冗余的 `text-decoration-color: {{c:comment}}`（同规则已设 `color: {{c:comment}}`，默认即 `currentColor`）
+- Typora 无变更，不升版本；`theme.css` 保持 `0` 处 `!important`
+
+
+### 修复 — Live Preview 有序列表中文 IME 输入跳动（2026-12-06，Lamplit 1.12.5）
+
+- 移除 `1.12.4` 在 Live Preview 下对 `.cm-formatting-list-ol` 添加的 `display: inline-block; min-width: 1.9em; text-align: right;` 规则：macOS 中文输入法在 `2. ` 后打拼音时会把未上屏拼音临时插入 `.cm-formatting-list-ol` 内部，撑破 `min-width` 导致编号向左跳动；恢复 Obsidian / Minimal 原生固定 `padding-inline-start` 机制后彻底消除跳动（Reading View 的 `ol > li::marker` 仍保持原生右对齐 + `tabular-nums`）
 - Typora 无变更，不升版本；`theme.css` 保持 `0` 处 `!important`
 
 ---
