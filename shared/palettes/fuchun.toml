@@ -3,7 +3,7 @@
 #   typora/fuchun/*.css, and this palette's schemes in obsidian/lamplit/theme.css
 short_name = "Fuchun"                # Lamplit's scheme dropdowns; Typora: "Lamplit <short_name> <label>"
 prefix = "fc"                        # CSS variable / class prefix
-typora_version = "1.0.0"
+typora_version = "1.0.1"
 tagline = ["Chinese ink painting, after Huang Gongwang's Dwelling in the Fuchun Mountains (1350): ink in",
            "five shades, a cinnabar seal, and the painter's mineral and plant pigments, used sparingly."]
 

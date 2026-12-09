@@ -86,18 +86,18 @@
 
 | Typora（Lamplit + 配色，文件 `lamplit-<配色>-<变体>.css`） | 版本 |
 |--------|------|
-| Lamplit TokyoNight | 1.4.7 |
-| Lamplit Catppuccin | 1.3.6 |
-| Lamplit Wonderland | 1.1.8 |
-| Lamplit Merino | 1.0.5 |
-| Lamplit Big Wave | 1.0.3 |
-| Lamplit Impression | 1.0.2 |
-| Lamplit Bauhaus | 1.0.2 |
-| Lamplit Shanghai | 1.0.2 |
-| Lamplit Tuttomondo | 1.0.2 |
-| Lamplit Fuchun | 1.0.0 |
-| Lamplit Walden | 1.0.0 |
-| Lamplit Himalaya | 1.0.0 |
+| Lamplit TokyoNight | 1.4.8 |
+| Lamplit Catppuccin | 1.3.7 |
+| Lamplit Wonderland | 1.1.9 |
+| Lamplit Merino | 1.0.6 |
+| Lamplit Big Wave | 1.0.4 |
+| Lamplit Impression | 1.0.3 |
+| Lamplit Bauhaus | 1.0.3 |
+| Lamplit Shanghai | 1.0.3 |
+| Lamplit Tuttomondo | 1.0.3 |
+| Lamplit Fuchun | 1.0.1 |
+| Lamplit Walden | 1.0.1 |
+| Lamplit Himalaya | 1.0.1 |
 
 （合并前各 Obsidian 主题的最终版本：TokyoNight Mod 1.5.2、Catppuccin Mod 1.3.3、Wonderland Mod 1.1.3）
 
@@ -540,6 +540,13 @@ Typora 1.14.15 无法用调试端口自动检查（不接受 `--remote-debugging
 
 - 移除 `1.12.4` 在 Live Preview 下对 `.cm-formatting-list-ol` 添加的 `display: inline-block; min-width: 1.9em; text-align: right;` 规则：macOS 中文输入法在 `2. ` 后打拼音时会把未上屏拼音临时插入 `.cm-formatting-list-ol` 内部，撑破 `min-width` 导致编号向左跳动；恢复 Obsidian / Minimal 原生固定 `padding-inline-start` 机制后彻底消除跳动（Reading View 的 `ol > li::marker` 仍保持原生右对齐 + `tabular-nums`）
 - Typora 无变更，不升版本；`theme.css` 保持 `0` 处 `!important`
+
+
+### 优化 — Typora 字体回退与等宽数字同步（2026-12-09，各配色 Typora 补丁版本）
+
+- 同步 Obsidian `1.12.4` 的排版优化至 `scripts/templates/typora.css.tmpl`：正文、`h1–h6`、`th` 与 `--mermaid-font-family` 调整为 `-apple-system, BlinkMacSystemFont` 优先 + `PingFang SC` 中文回退（Fuchun 楷体标题不受影响），使 macOS 下 OpenType `tabular-nums` 真正生效
+- 表格 `th, td` 与有序列表 `ol > li::marker` 启用 `font-variant-numeric: tabular-nums`，数字、日期、列表编号竖向对齐
+- 12 套配色各升 1 个 Typora 补丁版本；Obsidian 无变更（不升 Lamplit 版本）
 
 ---
 

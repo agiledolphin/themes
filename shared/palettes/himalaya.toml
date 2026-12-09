@@ -4,7 +4,7 @@
 
 short_name = "Himalaya"              # Lamplit's scheme dropdowns; Typora: "Lamplit <short_name> <label>"
 prefix = "hm"                        # CSS variable / class prefix
-typora_version = "1.0.0"
+typora_version = "1.0.1"
 tagline = ["After the high Himalaya and Nicholas Roerich's mountain canvases: thin-air",
            "slate night, twilight moraine rock, sunlit snowfields, summit gold and glacier ice."]
 

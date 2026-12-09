@@ -4,7 +4,7 @@
 
 short_name = "Walden"                # Lamplit's scheme dropdowns; Typora: "Lamplit <short_name> <label>"
 prefix = "wd"                        # CSS variable / class prefix
-typora_version = "1.0.0"
+typora_version = "1.0.1"
 tagline = ["After Henry David Thoreau's Walden (1854): deep pine and fern green,",
            "a touch of wild berry, and aged herbarium paper."]
 
