@@ -20,7 +20,7 @@
 // serve as --baseline: keep a copy of .verify before a refactor, then compare.
 //
 // Each run first clears its previous results in --out (screenshots, measure.json, index.html).
-// While it runs (~10 min for all variants) Obsidian switches themes on screen — don't use it.
+// While it runs (~25 min for all variants) Obsidian switches themes on screen — don't use it.
 // It works in a new tab, never edits the note, and restores the theme, light/dark mode,
 // Style Settings classes and active tab afterwards.
 import fs from 'node:fs';

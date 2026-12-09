@@ -142,7 +142,7 @@ Typora files are copied flat into Typora's themes directory, so relative imports
 - Automated check of the real rendering (after any Obsidian-side change):
   1. Obsidian running on a debug port (quit it, then
      `open -a Obsidian --args --remote-debugging-port=9333`), Lamplit synced to the vault.
-  2. `node scripts/verify-obsidian/run.mjs` — every scheme from the TOMLs, ~10 min
+  2. `node scripts/verify-obsidian/run.mjs` — every scheme from the TOMLs, ~25 min
      (`--only cp-latte,wl` and `--sections mermaid,tables` to narrow; `--note <vault path>`, default
      `tech/lab/obsidian/obsidian-theme-sample.md`; `--port`, `--out`).
   3. `uv run scripts/verify-obsidian/analyze.py .verify [--baseline <earlier run>]` — every
