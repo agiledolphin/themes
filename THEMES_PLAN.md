@@ -82,7 +82,7 @@
 
 | Obsidian | 版本 |
 |----------|------|
-| Lamplit（含十二套配色） | 1.12.5 |
+| Lamplit（含十二套配色） | 1.13.0 |
 
 | Typora（Lamplit + 配色，文件 `lamplit-<配色>-<变体>.css`） | 版本 |
 |--------|------|
@@ -547,6 +547,14 @@ Typora 1.14.15 无法用调试端口自动检查（不接受 `--remote-debugging
 - 同步 Obsidian `1.12.4` 的排版优化至 `scripts/templates/typora.css.tmpl`：正文、`h1–h6`、`th` 与 `--mermaid-font-family` 调整为 `-apple-system, BlinkMacSystemFont` 优先 + `PingFang SC` 中文回退（Fuchun 楷体标题不受影响），使 macOS 下 OpenType `tabular-nums` 真正生效
 - 表格 `th, td` 与有序列表 `ol > li::marker` 启用 `font-variant-numeric: tabular-nums`，数字、日期、列表编号竖向对齐
 - 12 套配色各升 1 个 Typora 补丁版本；Obsidian 无变更（不升 Lamplit 版本）
+
+
+### 阶段 27 — 深色图片柔光、笔记助手 `cssclasses` 与 13 种任务图标（2026-12-09，Lamplit 1.13.0）
+
+- **深色模式图片柔光（Style Settings：`Dim Images in Dark Mode` / `ll-dim-images`，默认关闭）**：深色模式下对正文图片施加 `brightness(0.85) contrast(1.03)`，悬停平滑恢复 100% 亮度
+- **5 个笔记级助手 `cssclasses`**（零 `!important`，并在 Style Settings 底部以 `info-text` 列出用法）：`wide`（`1000px` 行宽）、`full-width`（`100%` 行宽）、`img-grid`（阅读视图相邻多图自适应并排网格）、`center-images`（阅读与编辑视图居中图片）、`table-relaxed`（表格 1.8 行高与零段落间距）
+- **13 种 Alternate Checkboxes 视觉统一**：保留 4 种基础进度圆形复选框（` `、`x`、`/`、`-`，兼容 Fuchun 印章），将 9 种动作/语义标记（`>`、`<`、`?`、`!`、`i`、`*`、`I`、`"`、`b`）统一为 Minimal 风格的无外框单色 SVG 遮罩图标，彻底消除字体基线偏差
+- 同步更新 `obsidian/lamplit/README.md`、`README.zh-CN.md` 与 `AGENTS.md`；Typora 无变更，不升版本；`theme.css` 保持 `0` 处 `!important`
 
 ---
 

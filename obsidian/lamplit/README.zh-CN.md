@@ -43,11 +43,12 @@
 - **Mermaid 图使用方案的配色**，深浅模式都适配：流程图、时序图、饼图、类图、状态图、甘特图、ER 图、Git 图和思维导图
 - **Callout**：全部 13 种官方类型，各有自己的颜色
 - **Obsidian 自带的颜色也跟方案走**：彩色高亮、白板卡片、关系图，以及菜单和按钮里的强调色
-- **任务状态**：`x`、`/`、`-`、`>`、`?`、`!`，都是圆形复选框
+- **任务状态（13 种）**：基础进度圆形复选框（` `、`x`、`/`、`-`）+ 9 种跟随方案换色的无外框 SVG 图标（`>`、`<`、`?`、`!`、`i`、`*`、`I`、`"`、`b`）
+- **笔记级排版助手 `cssclasses`**：在 frontmatter 中填写 `wide`（1000px 宽幅）、`full-width`（100% 满宽）、`img-grid`（阅读视图连续多图并排网格）、`center-images`（图片居中）或 `table-relaxed`（表格 1.8 行高）
 - **搜索高亮**有独立的颜色，和高亮文字、选区都不同
-- **中文优先的排版**：PingFang SC → Hiragino Sans GB → Noto Serif SC
+- **中英混排与等宽数字**：系统无衬线 + PingFang SC → Hiragino Sans GB → Noto Serif SC，表格与有序列表启用 `tabular-nums`
 
-Style Settings 页面还有五个开关：**Hide Folder Icons**（隐藏文件夹图标）、**Hide File Icons**（隐藏文件图标）、**Color Folders**（目录上色）、**Use Default Mermaid Colors**（使用 Obsidian 默认的 Mermaid 颜色）和 **Always Show Note Path**（常显笔记路径，默认在悬停标签栏或顶栏时显示）。
+Style Settings 页面还提供 **Hide Folder Icons**（隐藏文件夹图标）、**Hide File Icons**（隐藏文件图标）、**Color Folders**（目录上色）、**Use Default Mermaid Colors**（使用 Obsidian 默认 Mermaid 颜色）、**Always Show Note Path**（常显笔记路径，默认悬停显现）、**Dim Images in Dark Mode**（深色模式图片柔光，悬停恢复原亮度）以及 **Heading Spacing**（标题间距三档调节，阅读与编辑视图同步）。
 
 ## 须知
 

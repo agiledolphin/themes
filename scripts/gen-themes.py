@@ -411,12 +411,18 @@ def lamplit_outputs(themes: list[dict]) -> dict[Path, str]:
                  "  -", f"    id: {P}-show-note-path", "    title: Always Show Note Path",
                  "    description: Keep the note path in the header visible instead of showing it on hover",
                  "    type: class-toggle", "    default: false",
+                 "  -", f"    id: {P}-dim-images", "    title: Dim Images in Dark Mode",
+                 "    description: Soften bright images in dark mode for night reading (full brightness on hover)",
+                 "    type: class-toggle", "    default: false",
                  "  -", f"    id: {P}-heading-spacing", "    title: Heading Spacing",
                  "    description: Vertical spacing above and below headings in Reading view and Live Preview",
                  "    type: class-select", f"    default: {P}-heading-spacing-balanced", "    options:",
                  "      -", "        label: Compact (Obsidian default)", f"        value: {P}-heading-spacing-compact",
                  "      -", "        label: Balanced", f"        value: {P}-heading-spacing-balanced",
-                 "      -", "        label: Relaxed", f"        value: {P}-heading-spacing-relaxed", "", "*/"]
+                 "      -", "        label: Relaxed", f"        value: {P}-heading-spacing-relaxed",
+                 "  -", f"    id: {P}-cssclasses-info", "    title: Note Helper Classes (cssclasses)",
+                 "    description: \"Add to frontmatter `cssclasses`: `wide` (1000px), `full-width` (100%), `img-grid` (image grid in Reading view), `center-images` (center images), `table-relaxed` (1.8 table line-height)\"",
+                 "    type: info-text", "    markdown: true", "", "*/"]
     header = "\n".join([
         "/* " + "=" * 60, f" * {cfg['name']} — Obsidian Theme",
         *[f" * {line}" for line in cfg["tagline"]],
