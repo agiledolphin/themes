@@ -414,6 +414,9 @@ def lamplit_outputs(themes: list[dict]) -> dict[Path, str]:
                  "  -", f"    id: {P}-dim-images", "    title: Dim Images in Dark Mode",
                  "    description: Soften bright images in dark mode for night reading (full brightness on hover)",
                  "    type: class-toggle", "    default: false",
+                 "  -", f"    id: {P}-cards-layout", "    title: Cards Layout",
+                 "    description: Float the sidebar and editor panes as rounded cards over a deeper workspace tray",
+                 "    type: class-toggle", "    default: false",
                  "  -", f"    id: {P}-heading-spacing", "    title: Heading Spacing",
                  "    description: Vertical spacing above and below headings in Reading view and Live Preview",
                  "    type: class-select", f"    default: {P}-heading-spacing-balanced", "    options:",
@@ -421,7 +424,7 @@ def lamplit_outputs(themes: list[dict]) -> dict[Path, str]:
                  "      -", "        label: Balanced", f"        value: {P}-heading-spacing-balanced",
                  "      -", "        label: Relaxed", f"        value: {P}-heading-spacing-relaxed",
                  "  -", f"    id: {P}-cssclasses-info", "    title: Note Helper Classes (cssclasses)",
-                 "    description: \"Add to frontmatter `cssclasses`: `wide` (1000px), `full-width` (100%), `img-grid` (image grid in Reading view), `center-images` (center images), `table-relaxed` (1.8 table line-height)\"",
+                 "    description: \"Add to frontmatter `cssclasses`: `wide` (1000px), `full-width` (100%), `img-grid` (image grid), `center-images` (center images), `table-relaxed` (1.8 table line-height), `cards` (table card grid in Reading view)\"",
                  "    type: info-text", "    markdown: true", "", "*/"]
     header = "\n".join([
         "/* " + "=" * 60, f" * {cfg['name']} — Obsidian Theme",

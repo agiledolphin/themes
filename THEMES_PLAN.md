@@ -82,7 +82,7 @@
 
 | Obsidian | 版本 |
 |----------|------|
-| Lamplit（含十二套配色） | 1.13.0 |
+| Lamplit（含十二套配色） | 1.13.1 |
 
 | Typora（Lamplit + 配色，文件 `lamplit-<配色>-<变体>.css`） | 版本 |
 |--------|------|
@@ -555,6 +555,14 @@ Typora 1.14.15 无法用调试端口自动检查（不接受 `--remote-debugging
 - **5 个笔记级助手 `cssclasses`**（零 `!important`，并在 Style Settings 底部以 `info-text` 列出用法）：`wide`（`1000px` 行宽）、`full-width`（`100%` 行宽）、`img-grid`（阅读视图相邻多图自适应并排网格）、`center-images`（阅读与编辑视图居中图片）、`table-relaxed`（表格 1.8 行高与零段落间距）
 - **13 种 Alternate Checkboxes 视觉统一**：保留 4 种基础进度圆形复选框（` `、`x`、`/`、`-`，兼容 Fuchun 印章），将 9 种动作/语义标记（`>`、`<`、`?`、`!`、`i`、`*`、`I`、`"`、`b`）统一为 Minimal 风格的无外框单色 SVG 遮罩图标，彻底消除字体基线偏差
 - 同步更新 `obsidian/lamplit/README.md`、`README.zh-CN.md` 与 `AGENTS.md`；Typora 无变更，不升版本；`theme.css` 保持 `0` 处 `!important`
+
+
+### 功能 — `cards` 表格卡片视图、PDF 打印样式与卡片式工作区布局（2026-12-09，Lamplit 1.13.1）
+
+- **`cssclasses: [cards]`**：阅读视图下将 Markdown 表格 / Dataview 表格转为自适应卡片网格（`minmax(220px, 1fr)`），首列为卡片标题栏、空单元格自动隐藏，自动适配 Bauhaus 直角与 Tuttomondo 粗描边/硬阴影；同步补充至 Style Settings `info-text` 说明
+- **Obsidian PDF 导出 `@media print`**：补齐标题防孤行（`break-after: avoid`）、代码块/引用/Callout/图片/Mermaid/表格行防跨页断裂、长表格自动重复表头、链接下划线显现、图片取消柔光滤镜与隐藏交互控件
+- **`Cards Layout`（Style Settings：`ll-cards-layout`，默认关闭，仅桌面端）**：将侧边栏与主编辑区浮起为圆角卡片坐落在 `bg-dark` 托盘底板上，自动适配 Bauhaus 直角与 Tuttomondo 粗描边/硬阴影
+- 同步更新中英文 `obsidian/lamplit/README` 与 `AGENTS.md`；Typora 无变更，不升版本；`theme.css` 保持 `0` 处 `!important`
 
 ---
 

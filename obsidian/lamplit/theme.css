@@ -154,6 +154,12 @@ settings:
     type: class-toggle
     default: false
   -
+    id: ll-cards-layout
+    title: Cards Layout
+    description: Float the sidebar and editor panes as rounded cards over a deeper workspace tray
+    type: class-toggle
+    default: false
+  -
     id: ll-heading-spacing
     title: Heading Spacing
     description: Vertical spacing above and below headings in Reading view and Live Preview
@@ -172,7 +178,7 @@ settings:
   -
     id: ll-cssclasses-info
     title: Note Helper Classes (cssclasses)
-    description: "Add to frontmatter `cssclasses`: `wide` (1000px), `full-width` (100%), `img-grid` (image grid in Reading view), `center-images` (center images), `table-relaxed` (1.8 table line-height)"
+    description: "Add to frontmatter `cssclasses`: `wide` (1000px), `full-width` (100%), `img-grid` (image grid), `center-images` (center images), `table-relaxed` (1.8 table line-height), `cards` (table card grid in Reading view)"
     type: info-text
     markdown: true
 
@@ -3612,6 +3618,98 @@ body.theme-dark.ll-dim-images :is(.markdown-rendered, .markdown-source-view.mod-
     margin-bottom: 0;
 }
 
+.markdown-preview-view.cards table {
+    width: 100%;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+}
+.markdown-preview-view.cards table > thead { display: none; }
+.markdown-preview-view.cards table > tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+.markdown-preview-view.cards table > tbody > tr {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    background: var(--ll-bg-dark);
+    border: 1px solid var(--ll-gutter);
+    border-radius: var(--ll-radius-8);
+    transition: border-color var(--anim-fast) var(--anim-smooth);
+}
+.markdown-preview-view.cards table > tbody > tr:hover {
+    border-color: var(--ll-accent);
+}
+.markdown-preview-view.cards table > tbody > tr > td {
+    display: block;
+    border: none;
+    padding: 0;
+    background: transparent;
+}
+.markdown-preview-view.cards table > tbody > tr:hover > td {
+    background: transparent;
+}
+.markdown-preview-view.cards table > tbody > tr > td:first-child {
+    font-weight: 600;
+    font-size: 1.05em;
+    color: var(--ll-table-header);
+    padding-bottom: 6px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--ll-gutter);
+}
+.markdown-preview-view.cards table > tbody > tr > td:empty { display: none; }
+.markdown-preview-view.cards table > tbody > tr > td img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--ll-radius-4);
+    margin: 4px 0;
+}
+:where(body.theme-dark.ll-tm-subway, body.theme-light.ll-tm-pisa) .markdown-preview-view.cards table { border: none; }
+:where(body.theme-dark.ll-tm-subway, body.theme-light.ll-tm-pisa) .markdown-preview-view.cards table > tbody > tr { border: 2px solid var(--ll-outline-color); }
+:where(body.theme-dark.ll-tm-subway, body.theme-light.ll-tm-pisa) .markdown-preview-view.cards table > tbody > tr > td:first-child { border-bottom-color: var(--ll-outline-color); }
+
+:where(body.theme-dark.ll-tm-subway, body.theme-light.ll-tm-pisa) .markdown-preview-view.cards table { box-shadow: none; }
+:where(body.theme-dark.ll-tm-subway, body.theme-light.ll-tm-pisa) .markdown-preview-view.cards table > tbody > tr { box-shadow: var(--ll-hard-shadow); }
+
+
+/* ============================================================
+ * Print / PDF Export
+ * ============================================================ */
+
+@media print {
+    .markdown-rendered h1,
+    .markdown-rendered h2,
+    .markdown-rendered h3,
+    .markdown-rendered h4,
+    .markdown-rendered h5,
+    .markdown-rendered h6 {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    .markdown-rendered pre,
+    .markdown-rendered blockquote,
+    .markdown-rendered .callout,
+    .markdown-rendered img,
+    .markdown-rendered .mermaid,
+    .markdown-rendered tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .markdown-rendered thead { display: table-header-group; }
+    .markdown-rendered a:not(.tag) { text-decoration-color: currentColor; }
+    .markdown-rendered img { filter: none; }
+
+    .markdown-rendered .copy-code-button,
+    .markdown-rendered .collapse-indicator,
+    .markdown-rendered .edit-block-button { display: none; }
+}
+
 /* ============================================================
  * Sidebar / File Explorer
  * ============================================================ */
@@ -3734,6 +3832,56 @@ body:not(.ll-show-note-path):not(.is-phone) .workspace-tab-header-container:hove
 body:not(.ll-show-note-path):not(.is-phone) .view-header:hover .view-header-title-container {
     opacity: 1;
 }
+
+/* Cards Layout (Style Settings: Cards Layout — float sidebar & editor panes over a deeper tray) */
+body.ll-cards-layout:not(.is-phone) {
+    --tab-container-background: var(--ll-bg-dark);
+    --titlebar-background: var(--ll-bg-dark);
+    --titlebar-background-focused: var(--ll-bg-dark);
+    --ribbon-background: var(--ll-bg-dark);
+    --ribbon-background-collapsed: var(--ll-bg-dark);
+    --workspace-background-translucent: var(--ll-bg-dark);
+}
+body.ll-cards-layout:not(.is-phone) .app-container,
+body.ll-cards-layout:not(.is-phone) .workspace,
+body.ll-cards-layout:not(.is-phone) .workspace-ribbon,
+body.ll-cards-layout:not(.is-phone) .workspace-ribbon.mod-left,
+body.ll-cards-layout:not(.is-phone) .side-dock-ribbon,
+body.ll-cards-layout:not(.is-phone) .workspace-tab-header-container,
+body.ll-cards-layout:not(.is-phone) .workspace-tab-header-container-inner,
+body.ll-cards-layout:not(.is-phone) .workspace-tab-header:not(.is-active) {
+    background-color: var(--ll-bg-dark);
+}
+body.ll-cards-layout:not(.is-phone) .workspace-split.mod-root {
+    padding: 0 8px 8px 8px;
+    gap: 8px;
+    background-color: var(--ll-bg-dark);
+}
+body.ll-cards-layout:not(.is-phone) .workspace-split.mod-left-split {
+    padding: 0 0 8px 8px;
+    background-color: var(--ll-bg-dark);
+}
+body.ll-cards-layout:not(.is-phone) .workspace-split.mod-right-split {
+    padding: 0 8px 8px 0;
+    background-color: var(--ll-bg-dark);
+}
+body.ll-cards-layout:not(.is-phone) .workspace-tabs .workspace-tab-container {
+    background-color: var(--ll-bg);
+    border: 1px solid var(--ll-gutter);
+    border-radius: var(--ll-radius-8);
+    overflow: hidden;
+}
+body.ll-cards-layout:not(.is-phone) .workspace-leaf-resize-handle {
+    border-color: transparent;
+}
+body.{ {P}}:where(body.theme-dark.ll-tm-subway, body.theme-light.ll-tm-pisa) -cards-layout:not(.is-phone) .workspace-tabs .workspace-tab-container {
+    border: 2px solid var(--ll-outline-color);
+}
+
+body.{ {P}}:where(body.theme-dark.ll-tm-subway, body.theme-light.ll-tm-pisa) -cards-layout:not(.is-phone) .workspace-tabs .workspace-tab-container {
+    box-shadow: var(--ll-hard-shadow);
+}
+
 
 /* ============================================================
  * Ribbon

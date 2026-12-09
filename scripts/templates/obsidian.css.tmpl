@@ -1009,6 +1009,100 @@ body.theme-dark.{{P}}-dim-images :is(.markdown-rendered, .markdown-source-view.m
     margin-bottom: 0;
 }
 
+.markdown-preview-view.cards table {
+    width: 100%;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+}
+.markdown-preview-view.cards table > thead { display: none; }
+.markdown-preview-view.cards table > tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+.markdown-preview-view.cards table > tbody > tr {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    background: {{c:bg-dark}};
+    border: 1px solid {{c:gutter}};
+    border-radius: {{r:radius_8}};
+    transition: border-color var(--anim-fast) var(--anim-smooth);
+}
+.markdown-preview-view.cards table > tbody > tr:hover {
+    border-color: {{c:accent}};
+}
+.markdown-preview-view.cards table > tbody > tr > td {
+    display: block;
+    border: none;
+    padding: 0;
+    background: transparent;
+}
+.markdown-preview-view.cards table > tbody > tr:hover > td {
+    background: transparent;
+}
+.markdown-preview-view.cards table > tbody > tr > td:first-child {
+    font-weight: 600;
+    font-size: 1.05em;
+    color: {{c:table_header}};
+    padding-bottom: 6px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid {{c:gutter}};
+}
+.markdown-preview-view.cards table > tbody > tr > td:empty { display: none; }
+.markdown-preview-view.cards table > tbody > tr > td img {
+    width: 100%;
+    height: auto;
+    border-radius: {{r:radius_4}};
+    margin: 4px 0;
+}
+{{#outline=bold}}
+.markdown-preview-view.cards table { border: none; }
+.markdown-preview-view.cards table > tbody > tr { border: 2px solid {{c:outline_color}}; }
+.markdown-preview-view.cards table > tbody > tr > td:first-child { border-bottom-color: {{c:outline_color}}; }
+{{/outline}}
+{{#shadow=hard}}
+.markdown-preview-view.cards table { box-shadow: none; }
+.markdown-preview-view.cards table > tbody > tr { box-shadow: {{r:hard_shadow}}; }
+{{/shadow}}
+
+/* ============================================================
+ * Print / PDF Export
+ * ============================================================ */
+
+@media print {
+    .markdown-rendered h1,
+    .markdown-rendered h2,
+    .markdown-rendered h3,
+    .markdown-rendered h4,
+    .markdown-rendered h5,
+    .markdown-rendered h6 {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    .markdown-rendered pre,
+    .markdown-rendered blockquote,
+    .markdown-rendered .callout,
+    .markdown-rendered img,
+    .markdown-rendered .mermaid,
+    .markdown-rendered tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .markdown-rendered thead { display: table-header-group; }
+    .markdown-rendered a:not(.tag) { text-decoration-color: currentColor; }
+    .markdown-rendered img { filter: none; }
+
+    .markdown-rendered .copy-code-button,
+    .markdown-rendered .collapse-indicator,
+    .markdown-rendered .edit-block-button { display: none; }
+}
+
 /* ============================================================
  * Sidebar / File Explorer
  * ============================================================ */
@@ -1133,6 +1227,58 @@ body:not(.{{P}}-show-note-path):not(.is-phone) .workspace-tab-header-container:h
 body:not(.{{P}}-show-note-path):not(.is-phone) .view-header:hover .view-header-title-container {
     opacity: 1;
 }
+
+/* Cards Layout (Style Settings: Cards Layout — float sidebar & editor panes over a deeper tray) */
+body.{{P}}-cards-layout:not(.is-phone) {
+    --tab-container-background: {{c:bg-dark}};
+    --titlebar-background: {{c:bg-dark}};
+    --titlebar-background-focused: {{c:bg-dark}};
+    --ribbon-background: {{c:bg-dark}};
+    --ribbon-background-collapsed: {{c:bg-dark}};
+    --workspace-background-translucent: {{c:bg-dark}};
+}
+body.{{P}}-cards-layout:not(.is-phone) .app-container,
+body.{{P}}-cards-layout:not(.is-phone) .workspace,
+body.{{P}}-cards-layout:not(.is-phone) .workspace-ribbon,
+body.{{P}}-cards-layout:not(.is-phone) .workspace-ribbon.mod-left,
+body.{{P}}-cards-layout:not(.is-phone) .side-dock-ribbon,
+body.{{P}}-cards-layout:not(.is-phone) .workspace-tab-header-container,
+body.{{P}}-cards-layout:not(.is-phone) .workspace-tab-header-container-inner,
+body.{{P}}-cards-layout:not(.is-phone) .workspace-tab-header:not(.is-active) {
+    background-color: {{c:bg-dark}};
+}
+body.{{P}}-cards-layout:not(.is-phone) .workspace-split.mod-root {
+    padding: 0 8px 8px 8px;
+    gap: 8px;
+    background-color: {{c:bg-dark}};
+}
+body.{{P}}-cards-layout:not(.is-phone) .workspace-split.mod-left-split {
+    padding: 0 0 8px 8px;
+    background-color: {{c:bg-dark}};
+}
+body.{{P}}-cards-layout:not(.is-phone) .workspace-split.mod-right-split {
+    padding: 0 8px 8px 0;
+    background-color: {{c:bg-dark}};
+}
+body.{{P}}-cards-layout:not(.is-phone) .workspace-tabs .workspace-tab-container {
+    background-color: {{c:bg}};
+    border: 1px solid {{c:gutter}};
+    border-radius: {{r:radius_8}};
+    overflow: hidden;
+}
+body.{{P}}-cards-layout:not(.is-phone) .workspace-leaf-resize-handle {
+    border-color: transparent;
+}
+{{#outline=bold}}
+body.{{P}}-cards-layout:not(.is-phone) .workspace-tabs .workspace-tab-container {
+    border: 2px solid {{c:outline_color}};
+}
+{{/outline}}
+{{#shadow=hard}}
+body.{{P}}-cards-layout:not(.is-phone) .workspace-tabs .workspace-tab-container {
+    box-shadow: {{r:hard_shadow}};
+}
+{{/shadow}}
 
 /* ============================================================
  * Ribbon

@@ -44,11 +44,12 @@ Without Style Settings you get Wonderland, and no way to switch palettes.
 - **Callouts**: all 13 official types, each with its own color
 - **Obsidian's own colors follow the scheme too**: colored highlights, canvas cards, the graph view and the accent color in menus and buttons
 - **Task states (13 icons)**: core round checkboxes (` `, `x`, `/`, `-`) plus 9 monochrome SVG icons (`>`, `<`, `?`, `!`, `i`, `*`, `I`, `"`, `b`) that follow the scheme
-- **Note helper `cssclasses`**: `wide` (1000px), `full-width` (100%), `img-grid` (grid for consecutive images in Reading view), `center-images` (center images) and `table-relaxed` (1.8 table line-height)
+- **Note helper `cssclasses`**: `wide` (1000px), `full-width` (100%), `img-grid` (grid for consecutive images in Reading view), `center-images` (center images), `table-relaxed` (1.8 table line-height) and `cards` (table card grid in Reading view)
+- **Print & PDF export**: clean page breaks for headings, code blocks, callouts, tables and Mermaid diagrams
 - **Search highlights** in a color of their own, apart from highlighted text and the selection
 - **Bilingual typography**: system sans (`-apple-system`) + PingFang SC → Hiragino Sans GB → Noto Serif SC, with `tabular-nums` in tables and ordered lists
 
-The Style Settings page also offers **Hide Folder Icons**, **Hide File Icons**, **Color Folders**, **Use Default Mermaid Colors**, **Always Show Note Path** (by default the header path appears on hover), **Dim Images in Dark Mode** (full brightness on hover) and **Heading Spacing** (`Compact` / `Balanced` / `Relaxed`, synced across Reading view and Live Preview).
+The Style Settings page also offers **Hide Folder Icons**, **Hide File Icons**, **Color Folders**, **Use Default Mermaid Colors**, **Always Show Note Path** (by default the header path appears on hover), **Dim Images in Dark Mode** (full brightness on hover), **Cards Layout** (floating workspace cards) and **Heading Spacing** (`Compact` / `Balanced` / `Relaxed`, synced across Reading view and Live Preview).
 
 ## Good to know
 
