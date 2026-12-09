@@ -78,6 +78,10 @@ body.theme-light {
        (Obsidian's grey --color-base-30). Colored cards set --canvas-color on themselves. */
     --canvas-color:       {{c:comment}};
     --canvas-dot-pattern: {{c:gutter}};
+
+    /* --- Community plugins (Omnisearch) --- */
+    --omnisearch-highlight-color:      rgba({{rgb:search}}, 0.35);
+    --omnisearch-highlight-text-color: {{c:fg}};
     /* the PDF viewer's own focus ring (pdf.js); Obsidian's uses --background-modifier-border-focus */
     --focus-ring-outline: 2px solid {{c:accent}};
     --interactive-success:      {{c:green}};
@@ -1102,6 +1106,43 @@ body.theme-dark.{{P}}-dim-images :is(.markdown-rendered, .markdown-source-view.m
     .markdown-rendered .collapse-indicator,
     .markdown-rendered .edit-block-button { display: none; }
 }
+
+/* ============================================================
+ * Community Plugins (Tasks Flatpickr date picker)
+ * ============================================================ */
+
+body .flatpickr-calendar {
+    background: {{c:bg-dark}};
+    border: 1px solid {{c:gutter}};
+    border-radius: {{r:radius_8}};
+    box-shadow: var(--shadow-s);
+    color: {{c:fg}};
+}
+body .flatpickr-calendar.arrowTop::before    { border-bottom-color: {{c:gutter}}; }
+body .flatpickr-calendar.arrowTop::after     { border-bottom-color: {{c:bg-dark}}; }
+body .flatpickr-calendar.arrowBottom::before { border-top-color: {{c:gutter}}; }
+body .flatpickr-calendar.arrowBottom::after  { border-top-color: {{c:bg-dark}}; }
+body .flatpickr-months .flatpickr-month,
+body .flatpickr-months .flatpickr-prev-month,
+body .flatpickr-months .flatpickr-next-month,
+body .flatpickr-current-month input.cur-year { color: {{c:fg}}; fill: {{c:fg}}; }
+body .flatpickr-months .flatpickr-prev-month:hover,
+body .flatpickr-months .flatpickr-next-month:hover,
+body .flatpickr-months .flatpickr-prev-month:hover svg,
+body .flatpickr-months .flatpickr-next-month:hover svg { color: {{c:accent}}; fill: {{c:accent}}; }
+body span.flatpickr-weekday { color: {{c:comment}}; }
+body .flatpickr-day { color: {{c:fg}}; border-radius: {{r:radius_4}}; }
+body .flatpickr-day:hover,
+body .flatpickr-day:focus { background: {{c:bg-hl}}; border-color: {{c:bg-hl}}; color: {{c:fg}}; }
+body .flatpickr-day.today { border-color: {{c:accent}}; }
+body .flatpickr-day.today:hover,
+body .flatpickr-day.today:focus { background: {{c:bg-hl}}; border-color: {{c:accent}}; color: {{c:fg}}; }
+body .flatpickr-day.selected,
+body .flatpickr-day.selected:hover,
+body .flatpickr-day.selected:focus { background: {{c:accent}}; border-color: {{c:accent}}; color: {{c:bg}}; }
+body .flatpickr-day.prevMonthDay,
+body .flatpickr-day.nextMonthDay,
+body .flatpickr-day.flatpickr-disabled { color: {{c:comment}}; }
 
 /* ============================================================
  * Sidebar / File Explorer

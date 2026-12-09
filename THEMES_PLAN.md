@@ -82,7 +82,7 @@
 
 | Obsidian | 版本 |
 |----------|------|
-| Lamplit（含十二套配色） | 1.13.1 |
+| Lamplit（含十二套配色） | 1.13.2 |
 
 | Typora（Lamplit + 配色，文件 `lamplit-<配色>-<变体>.css`） | 版本 |
 |--------|------|
@@ -563,6 +563,14 @@ Typora 1.14.15 无法用调试端口自动检查（不接受 `--remote-debugging
 - **Obsidian PDF 导出 `@media print`**：补齐标题防孤行（`break-after: avoid`）、代码块/引用/Callout/图片/Mermaid/表格行防跨页断裂、长表格自动重复表头、链接下划线显现、图片取消柔光滤镜与隐藏交互控件
 - **`Cards Layout`（Style Settings：`ll-cards-layout`，默认关闭，仅桌面端）**：将侧边栏与主编辑区浮起为圆角卡片坐落在 `bg-dark` 托盘底板上，自动适配 Bauhaus 直角与 Tuttomondo 粗描边/硬阴影
 - 同步更新中英文 `obsidian/lamplit/README` 与 `AGENTS.md`；Typora 无变更，不升版本；`theme.css` 保持 `0` 处 `!important`
+
+
+### 适配 — 高频插件（Omnisearch / Tasks）与 30 变体全量基线刷新（2026-12-09，Lamplit 1.13.2）
+
+- **Omnisearch**：映射 `--omnisearch-highlight-color`（方案 `search` 色）与 `--omnisearch-highlight-text-color`（`fg`），替换插件默认硬编码黄底黑字
+- **Obsidian Tasks（Flatpickr 日期选择器）**：完整适配深浅方案的底色、边框、圆角、悬浮与选中态强调色（零 `!important`），消除深色模式下白底日历弹窗刺眼问题
+- **30 变体全量基线刷新**（耗时 `25m51s`）：Mermaid 0 问题、彩色高亮 0 问题、全部 26 个非上游变体对比度 `ok`
+- Typora 无变更，不升版本；`theme.css` 保持 `0` 处 `!important`
 
 ---
 
