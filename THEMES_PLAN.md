@@ -82,7 +82,7 @@
 
 | Obsidian | 版本 |
 |----------|------|
-| Lamplit（含十二套配色） | 1.13.2 |
+| Lamplit（含十二套配色） | 1.13.3 |
 
 | Typora（Lamplit + 配色，文件 `lamplit-<配色>-<变体>.css`） | 版本 |
 |--------|------|
@@ -571,6 +571,11 @@ Typora 1.14.15 无法用调试端口自动检查（不接受 `--remote-debugging
 - **Obsidian Tasks（Flatpickr 日期选择器）**：完整适配深浅方案的底色、边框、圆角、悬浮与选中态强调色（零 `!important`），消除深色模式下白底日历弹窗刺眼问题
 - **30 变体全量基线刷新**（耗时 `25m51s`）：Mermaid 0 问题、彩色高亮 0 问题、全部 26 个非上游变体对比度 `ok`
 - Typora 无变更，不升版本；`theme.css` 保持 `0` 处 `!important`
+
+### 修复 — 条件块内 `{{P}}` 占位符展开顺序（2026-12-13，Lamplit 1.13.3）
+
+- 修复 `scripts/gen-themes.py` 中 `to_vars()` 未提前展开 `{{P}}` 导致 `scope_rules()` 把 `{{#outline=bold}}` / `{{#shadow=hard}}` 内 `body.{{P}}-cards-layout` 解析为非法 CSS（`body.{ {P}}:where(...)`）的 bug，解决 Obsidian Developer Portal CSS 解析报错（`Unknown word P`）
+- Typora 无变更，不升版本
 
 ---
 

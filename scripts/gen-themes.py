@@ -300,7 +300,7 @@ def lamplit_outputs(themes: list[dict]) -> dict[Path, str]:
         def sub(m):
             kind, _, name = m.group(1).partition(":")
             if not name:
-                return m.group(0)                       # {{UPPER}} handled later
+                return P if kind == "P" else m.group(0) # {{HEADER}}/{{SETTINGS}}/{{PALETTES}} handled later
             if kind not in ("c", "rgb", "r"):
                 raise KeyError(f"Lamplit does not support {{{{{kind}:…}}}}")
             used[(kind, name)] = None

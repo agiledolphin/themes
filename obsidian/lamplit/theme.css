@@ -3915,11 +3915,11 @@ body.ll-cards-layout:not(.is-phone) .workspace-tabs .workspace-tab-container {
 body.ll-cards-layout:not(.is-phone) .workspace-leaf-resize-handle {
     border-color: transparent;
 }
-body.{ {P}}:where(body.theme-dark.ll-tm-subway, body.theme-light.ll-tm-pisa) -cards-layout:not(.is-phone) .workspace-tabs .workspace-tab-container {
+body.ll-cards-layout:not(.is-phone):where(.theme-dark.ll-tm-subway, .theme-light.ll-tm-pisa) .workspace-tabs .workspace-tab-container {
     border: 2px solid var(--ll-outline-color);
 }
 
-body.{ {P}}:where(body.theme-dark.ll-tm-subway, body.theme-light.ll-tm-pisa) -cards-layout:not(.is-phone) .workspace-tabs .workspace-tab-container {
+body.ll-cards-layout:not(.is-phone):where(.theme-dark.ll-tm-subway, .theme-light.ll-tm-pisa) .workspace-tabs .workspace-tab-container {
     box-shadow: var(--ll-hard-shadow);
 }
 
