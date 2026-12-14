@@ -112,7 +112,7 @@ cd themes
 
 要发布新版本，请运行 `./scripts/package-release.sh`。它会把两个压缩包生成到 `dist/`，并打印 `gh release create` 命令。
 
-`scripts/verify-obsidian/` 用来检查 Obsidian 里的实际渲染：对比阅读视图和实时预览、检查文字对比度，并和之前的运行结果比较。约定和核验流程见 [CLAUDE.md](CLAUDE.md)，进度和当前版本见 [THEMES_PLAN.md](THEMES_PLAN.md)。
+`scripts/verify-obsidian/` 用来检查 Obsidian 里的实际渲染：对比阅读视图和实时预览、检查文字对比度，并和之前的运行结果比较。约定和核验流程见 [AGENTS.md](AGENTS.md)，进度和当前版本见 [THEMES_PLAN.md](THEMES_PLAN.md)。
 
 ## 致谢
 

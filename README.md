@@ -112,7 +112,7 @@ To add a palette, create `shared/palettes/<palette>.toml`, add its name to `sche
 
 To cut a release, run `./scripts/package-release.sh`, which builds the two archives into `dist/` and prints the `gh release create` command.
 
-`scripts/verify-obsidian/` checks the real rendering in Obsidian: Reading view against Live Preview, text contrast, and differences from an earlier run. See [CLAUDE.md](CLAUDE.md) for the conventions and the verification workflow, and [THEMES_PLAN.md](THEMES_PLAN.md) for status and current versions.
+`scripts/verify-obsidian/` checks the real rendering in Obsidian: Reading view against Live Preview, text contrast, and differences from an earlier run. See [AGENTS.md](AGENTS.md) for the conventions and the verification workflow, and [THEMES_PLAN.md](THEMES_PLAN.md) for status and current versions.
 
 ## Credits
 
