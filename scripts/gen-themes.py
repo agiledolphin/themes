@@ -446,6 +446,150 @@ def lamplit_outputs(themes: list[dict]) -> dict[Path, str]:
             out_dir / "manifest.json": json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"}
 
 
+def validate_css(name: str, css: str) -> None:
+    """Fail fast on CSS syntax/structure bugs (mangled placeholders, stray braces, bad selectors/decls)."""
+    errors: list[str] = []
+    n = len(css)
+    i = 0
+    line = 1
+    brace_depth = 0
+    at_block_depths: list[int] = []   # brace depths opened by @media / @supports / @keyframes
+    stmt_start_line = 1
+    buf: list[str] = []
+
+    def check_selector(sel: str, ln: int) -> None:
+        s = sel.strip()
+        if not s:
+            errors.append(f"{name}:{ln}: empty selector before '{{'")
+            return
+        if s.startswith("@"):
+            return
+        if ";" in s:
+            errors.append(f"{name}:{ln}: stray ';' in selector {s[:60]!r}")
+        if "{{" in s or "}}" in s or "{ {" in s or "} }" in s:
+            errors.append(f"{name}:{ln}: unresolved template brace in selector {s[:60]!r}")
+        for o, c in (("(", ")"), ("[", "]")):
+            d = 0
+            for ch in s:
+                if ch == o:
+                    d += 1
+                elif ch == c:
+                    d -= 1
+                    if d < 0:
+                        errors.append(f"{name}:{ln}: unmatched '{c}' in selector {s[:60]!r}")
+                        break
+            if d > 0:
+                errors.append(f"{name}:{ln}: unclosed '{o}' in selector {s[:60]!r}")
+
+    def check_decls(body: str, ln: int) -> None:
+        # Split on ';' outside parentheses/quotes (strings already stripped to spaces below)
+        parts, cur, pdepth = [], [], 0
+        for ch in body:
+            if ch == "(":
+                pdepth += 1
+                cur.append(ch)
+            elif ch == ")":
+                pdepth -= 1
+                if pdepth < 0:
+                    errors.append(f"{name}:{ln}: unmatched ')' in declaration block")
+                    return
+                cur.append(ch)
+            elif ch == ";" and pdepth == 0:
+                parts.append("".join(cur))
+                cur = []
+            else:
+                cur.append(ch)
+        if pdepth != 0:
+            errors.append(f"{name}:{ln}: unclosed '(' in declaration block")
+            return
+        parts.append("".join(cur))
+        for raw in parts:
+            decl = raw.strip()
+            if not decl:
+                continue
+            if ":" not in decl:
+                errors.append(f"{name}:{ln}: declaration missing ':' ({decl[:60]!r})")
+                continue
+            prop = decl.split(":", 1)[0].strip()
+            if not re.match(r"^(?:--)?[a-zA-Z_-][a-zA-Z0-9_-]*$", prop):
+                errors.append(f"{name}:{ln}: invalid property name {prop!r}")
+
+    while i < n:
+        ch = css[i]
+        if ch == "\n":
+            line += 1
+            buf.append(ch)
+            i += 1
+        elif ch == "/" and i + 1 < n and css[i + 1] == "*":
+            end = css.find("*/", i + 2)
+            if end == -1:
+                errors.append(f"{name}:{line}: unclosed comment")
+                break
+            line += css.count("\n", i, end + 2)
+            i = end + 2
+        elif ch in ("'", '"'):
+            quote = ch
+            start_ln = line
+            i += 1
+            while i < n and css[i] != quote:
+                if css[i] == "\\":
+                    if i + 1 < n and css[i + 1] == "\n":
+                        line += 1
+                    i += 2
+                    continue
+                if css[i] == "\n":
+                    errors.append(f"{name}:{start_ln}: unclosed string literal")
+                    break
+                i += 1
+            else:
+                if i >= n:
+                    errors.append(f"{name}:{start_ln}: unclosed string literal")
+                else:
+                    i += 1
+            buf.append('""')
+        elif ch == "{":
+            head = "".join(buf)
+            if not buf or not head.strip():
+                stmt_start_line = line
+            is_at = head.lstrip().startswith("@")
+            in_decl_block = brace_depth > 0 and brace_depth not in at_block_depths
+            if in_decl_block:
+                errors.append(f"{name}:{line}: unexpected '{{' inside declaration block (near {head.strip()[:60]!r})")
+            else:
+                check_selector(head, stmt_start_line)
+            brace_depth += 1
+            if is_at:
+                at_block_depths.append(brace_depth)
+            buf = []
+            stmt_start_line = line
+            i += 1
+        elif ch == "}":
+            if brace_depth == 0:
+                errors.append(f"{name}:{line}: unmatched '}}'")
+            else:
+                if brace_depth in at_block_depths:
+                    at_block_depths.remove(brace_depth)
+                    leftover = "".join(buf).strip()
+                    if leftover:
+                        errors.append(f"{name}:{line}: stray tokens inside at-rule ({leftover[:60]!r})")
+                else:
+                    check_decls("".join(buf), stmt_start_line)
+                brace_depth -= 1
+            buf = []
+            stmt_start_line = line
+            i += 1
+        else:
+            if not buf and not ch.isspace():
+                stmt_start_line = line
+            buf.append(ch)
+            i += 1
+
+    if brace_depth != 0:
+        errors.append(f"{name}:{line}: unclosed '{{' (depth={brace_depth})")
+    if errors:
+        raise ValueError("CSS validation failed:\n  " + "\n  ".join(errors[:10]))
+
+
 def main() -> None:
     check = "--check" in sys.argv[1:]
     outputs: dict[Path, str] = {}
@@ -454,6 +598,9 @@ def main() -> None:
     for theme in themes:
         outputs.update(typora_outputs(theme, brand))
     outputs.update(lamplit_outputs(themes))
+    for path, text in outputs.items():
+        if path.suffix == ".css":
+            validate_css(str(path.relative_to(ROOT)), text)
     stale = []
     for path, text in outputs.items():
         rel = path.relative_to(ROOT)

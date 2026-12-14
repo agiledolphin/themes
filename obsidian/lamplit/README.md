@@ -43,13 +43,45 @@ Without Style Settings you get Wonderland, and no way to switch palettes.
 - **Mermaid diagrams in your scheme's colors**, in dark and light mode: flowcharts, sequence, pie, class, state, Gantt, ER, git and mindmap diagrams
 - **Callouts**: all 13 official types, each with its own color
 - **Obsidian's own colors follow the scheme too**: colored highlights, canvas cards, the graph view and the accent color in menus and buttons
-- **Task states (13 icons)**: core round checkboxes (` `, `x`, `/`, `-`) plus 9 monochrome SVG icons (`>`, `<`, `?`, `!`, `i`, `*`, `I`, `"`, `b`) that follow the scheme
-- **Note helper `cssclasses`**: `wide` (1000px), `full-width` (100%), `img-grid` (grid for consecutive images in Reading view), `center-images` (center images), `table-relaxed` (1.8 table line-height) and `cards` (table card grid in Reading view)
+- **Task states (13 icons)**: core round checkboxes plus 9 monochrome SVG icons that follow the scheme (see table below)
+- **Note helper `cssclasses`**: per-note layout helpers for wide lines, image grids, centered images, relaxed tables and card grids (see table below)
+- **Plugin styling**: themed [Omnisearch](https://github.com/scambier/obsidian-omnisearch) highlights and [Tasks](https://github.com/obsidian-tasks-group/obsidian-tasks) Flatpickr date picker in both dark and light modes
 - **Print & PDF export**: clean page breaks for headings, code blocks, callouts, tables and Mermaid diagrams
 - **Search highlights** in a color of their own, apart from highlighted text and the selection
 - **Bilingual typography**: system sans (`-apple-system`) + PingFang SC → Hiragino Sans GB → Noto Serif SC, with `tabular-nums` in tables and ordered lists
 
 The Style Settings page also offers **Hide Folder Icons**, **Hide File Icons**, **Color Folders**, **Use Default Mermaid Colors**, **Always Show Note Path** (by default the header path appears on hover), **Dim Images in Dark Mode** (full brightness on hover), **Cards Layout** (floating workspace cards) and **Heading Spacing** (`Compact` / `Balanced` / `Relaxed`, synced across Reading view and Live Preview).
+
+### Note helpers (`cssclasses`)
+
+Add any combination to a note's frontmatter:
+
+```yaml
+---
+cssclasses: [wide, center-images]
+---
+```
+
+| Class | Effect |
+|-------|--------|
+| `wide` | Expands readable line length to `1000px` |
+| `full-width` | Expands readable line length to `100%` |
+| `img-grid` | Lays out consecutive images in a paragraph as a responsive grid (Reading view) |
+| `center-images` | Centers embedded images in Reading view and Live Preview |
+| `table-relaxed` | Increases table line height to `1.8` for dense text |
+| `cards` | Turns Markdown tables into a responsive card grid (Reading view) |
+
+### Task states
+
+| Syntax | Meaning | Syntax | Meaning |
+|--------|---------|--------|---------|
+| `- [ ]` | Unchecked | `- [?]` | Question |
+| `- [x]` | Done | `- [!]` | Important |
+| `- [/]` | In progress | `- [i]` | Info |
+| `- [-]` | Cancelled | `- [*]` | Star |
+| `- [>]` | Forwarded | `- [I]` | Idea |
+| `- [<]` | Scheduled | `- ["]` | Quote |
+| | | `- [b]` | Bookmark |
 
 ## Good to know
 
