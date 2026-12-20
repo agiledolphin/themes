@@ -82,7 +82,7 @@
 
 | Obsidian | 版本 |
 |----------|------|
-| Lamplit（含十二套配色） | 1.13.3 |
+| Lamplit（含十二套配色） | 1.13.4 |
 
 | Typora（Lamplit + 配色，文件 `lamplit-<配色>-<变体>.css`） | 版本 |
 |--------|------|
@@ -575,6 +575,11 @@ Typora 1.14.15 无法用调试端口自动检查（不接受 `--remote-debugging
 ### 修复 — 条件块内 `{{P}}` 占位符展开顺序（2026-12-13，Lamplit 1.13.3）
 
 - 修复 `scripts/gen-themes.py` 中 `to_vars()` 未提前展开 `{{P}}` 导致 `scope_rules()` 把 `{{#outline=bold}}` / `{{#shadow=hard}}` 内 `body.{{P}}-cards-layout` 解析为非法 CSS（`body.{ {P}}:where(...)`）的 bug，解决 Obsidian Developer Portal CSS 解析报错（`Unknown word P`）
+- Typora 无变更，不升版本
+
+### 修复 — Live Preview 无序列表行首光标假空格（2026-12-20，Lamplit 1.13.4）
+
+- 将 `.cm-formatting-list-ul` 上的 `padding-inline-end: 0.3em` 移至其内部的 `.list-bullet`（`margin-inline-end: 0.3em`），保持圆点位置与双视图间距不变的同时，消除 Live Preview 光标停在行首时与首字符之间的视觉空隙
 - Typora 无变更，不升版本
 
 ---
