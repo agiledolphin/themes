@@ -82,7 +82,7 @@
 
 | Obsidian | 版本 |
 |----------|------|
-| Lamplit（含十二套配色） | 1.13.4 |
+| Lamplit（含十二套配色） | 1.13.5 |
 
 | Typora（Lamplit + 配色，文件 `lamplit-<配色>-<变体>.css`） | 版本 |
 |--------|------|
@@ -580,6 +580,11 @@ Typora 1.14.15 无法用调试端口自动检查（不接受 `--remote-debugging
 ### 修复 — Live Preview 无序列表行首光标假空格（2026-12-20，Lamplit 1.13.4）
 
 - 将 `.cm-formatting-list-ul` 上的 `padding-inline-end: 0.3em` 移至其内部的 `.list-bullet`（`margin-inline-end: 0.3em`），保持圆点位置与双视图间距不变的同时，消除 Live Preview 光标停在行首时与首字符之间的视觉空隙
+- Typora 无变更，不升版本
+
+### 修复 — `center-images` 适配 Obsidian 1.15 Live Preview 图片结构（2026-12-21，Lamplit 1.13.5）
+
+- Obsidian 1.15 将 Live Preview 中的本地与外链图片改为行内 `.cm-line > .image-embed`（且容器为 `width: fit-content`）；补充 `.cm-line:has(> .image-embed) { text-align: center; }` 与 `.cm-content > .image-embed { margin-inline: auto; }`，修复 `cssclasses: [center-images]` 在实时预览下不居中的问题
 - Typora 无变更，不升版本
 
 ---

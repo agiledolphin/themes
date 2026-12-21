@@ -3598,10 +3598,14 @@ body.theme-dark.ll-dim-images :is(.markdown-rendered, .markdown-source-view.mod-
     display: inline-block;
     margin-inline: auto;
 }
+.markdown-source-view.mod-cm6.center-images .cm-line:has(> .image-embed) {
+    text-align: center;
+}
 .markdown-source-view.mod-cm6.center-images .cm-content > .image-embed,
 .markdown-source-view.mod-cm6.center-images .cm-embed-block:has(img) {
     display: flex;
     justify-content: center;
+    margin-inline: auto;
 }
 .markdown-source-view.mod-cm6.center-images .cm-embed-block img,
 .markdown-source-view.mod-cm6.center-images .image-embed img {
