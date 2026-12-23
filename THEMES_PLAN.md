@@ -82,7 +82,7 @@
 
 | Obsidian | 版本 |
 |----------|------|
-| Lamplit（含十二套配色） | 1.13.6 |
+| Lamplit（含十二套配色） | 1.13.7 |
 
 | Typora（Lamplit + 配色，文件 `lamplit-<配色>-<变体>.css`） | 版本 |
 |--------|------|
@@ -591,6 +591,11 @@ Typora 1.14.15 无法用调试端口自动检查（不接受 `--remote-debugging
 
 - Obsidian 1.16.0 为内置绘图工具新增 `.theme-dark .internal-embed.image-embed[src$="#invert"] img { filter: invert(1) hue-rotate(180deg); }`；调整 `ll-dim-images` 排除 `img[src$="#invert"]` 并为 `.image-embed[src$="#invert"] img` 保留反色叠加柔光（悬停恢复纯反色，不再闪白）
 - 核查 Obsidian 1.16.0–1.16.2 的内置日期选择器（`--date-picker-*`）、大型表格性能改动、命令面板与移动端原生界面，均自动兼容，`minAppVersion` 保持 `1.15.0`；Typora 无变更，不升版本
+
+### 修复 — Obsidian 1.16 实时预览行内代码边框回归（2026-12-23，Lamplit 1.13.7）
+
+- 通过 Obsidian 1.16.2 轻量核验发现实时预览 `.cm-inline-code` 改读 `--code-inline-border-width` / `--code-inline-border-color` / `--code-inline-radius` 导致边框退回 `0px`；补齐 `--code-inline-*` 映射（含 `outline=bold` 粗描边 `1.5px`），复测 `wl-underground` 与 `tm-subway` `quote-code` 章节 Reading / Live Preview `0 mismatch`
+- Typora 无变更，不升版本
 
 ---
 

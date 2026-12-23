@@ -3106,19 +3106,24 @@ body:not(.ll-heading-spacing-compact) .markdown-source-view.mod-cm6.is-live-prev
     background: var(--ll-bg-dark);
     border: 1px solid var(--ll-gutter);
     border-radius: var(--ll-radius-4);
-    /* Live Preview inline code takes its radius from --code-radius (via a
-       higher-specificity app.css rule); keep it at 4px, not the 8px blocks use. */
+    /* Live Preview inline code takes its radius/border from --code-inline-* (Obsidian 1.16+)
+       and --code-radius (Obsidian 1.15); keep them at 4px / 1px, not the 8px blocks use. */
     --code-radius: var(--ll-radius-4);
+    --code-inline-radius: var(--ll-radius-4);
+    --code-inline-border-width: 1px;
+    --code-inline-border-color: var(--ll-gutter);
     /* padding: left to app.css (0.15em 0.3em), the value Live Preview uses too */
     font-size: 0.875em;
 }
-/* outline "bold": a 1.5px frame on inline code. Live Preview draws it from --code-border-*
-   (like the radius above), so set those here too, on the element itself. */
+/* outline "bold": a 1.5px frame on inline code. Live Preview draws it from --code-inline-border-*
+   (1.16+) / --code-border-* (1.15), so set both here on the element itself. */
 :where(body.theme-dark.ll-tm-subway, body.theme-light.ll-tm-pisa) .markdown-rendered code,
 :where(body.theme-dark.ll-tm-subway, body.theme-light.ll-tm-pisa) .cm-inline-code {
     border: 1.5px solid var(--ll-outline-color);
     --code-border-width: 1.5px;
     --code-border-color: var(--ll-outline-color);
+    --code-inline-border-width: 1.5px;
+    --code-inline-border-color: var(--ll-outline-color);
 }
 
 /* Live Preview code-block language label: keep its default small radius. */
