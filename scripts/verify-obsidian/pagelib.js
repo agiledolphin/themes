@@ -168,6 +168,7 @@ window.__V = (() => {
     const B = ['border-top-width', 'border-top-color', 'border-left-width', 'border-left-color', 'border-top-left-radius'];
     const P = ['padding-top', 'padding-left', 'padding-right'];
     const table = q(live ? '.cm-table-widget table' : '.markdown-preview-view table');
+    const pieSvg = q('.mermaid > svg[aria-roledescription="pie"]');
     const quoteLine = live ? q('.HyperMD-quote') : null;
     const heading = n => pick(q(live ? `.cm-header-${n}` : `.markdown-preview-view h${n}`), T);
     const taskBox = t => pick(q(`${live ? '.HyperMD-task-line' : '.task-list-item'}[data-task="${t}"] input.task-list-item-checkbox`),
@@ -208,8 +209,8 @@ window.__V = (() => {
       mermaidNode: pick(q('.mermaid > svg .pele-node :is(rect, polygon)'), ['fill', 'stroke']),
       mermaidEdge: pick(q('.mermaid > svg .pele-edge path'), ['stroke']),
       mermaidLabel: pick(q('.mermaid > svg .pele-node .pele-label'), ['fill']),
-      mermaidPie: pick(q('.mermaid > svg .pele-slice'), ['fill', 'stroke']),
-      mermaidPieText: pick(q('.mermaid > svg .pele-slice-labels text'), ['fill']),
+      mermaidPie: pick(pieSvg?.querySelector('.pele-slice'), ['fill', 'stroke']),
+      mermaidPieText: pick(pieSvg?.querySelector('.pele-slice-labels text'), ['fill']),
       taskDone: taskBox('x'), taskDoing: taskBox('/'), taskImportant: taskBox('!'),
     };
     return Object.fromEntries((SECTION_KEYS[section] || []).map(k => [k, all[k]]));
