@@ -3555,12 +3555,18 @@ input[type="checkbox"][data-task="b"] {
  * Images & Helper cssclasses (wide, full-width, img-grid)
  * ============================================================ */
 
-body.theme-dark.ll-dim-images :is(.markdown-rendered, .markdown-source-view.mod-cm6) img {
+body.theme-dark.ll-dim-images :is(.markdown-rendered, .markdown-source-view.mod-cm6) img:not([src$="#invert"]) {
     filter: brightness(0.85) contrast(1.03);
     transition: filter 0.18s ease-in-out;
 }
-body.theme-dark.ll-dim-images :is(.markdown-rendered, .markdown-source-view.mod-cm6) img:hover {
+body.theme-dark.ll-dim-images :is(.markdown-rendered, .markdown-source-view.mod-cm6) img:not([src$="#invert"]):hover {
     filter: none;
+}
+body.theme-dark.ll-dim-images :is(.markdown-rendered, .markdown-source-view.mod-cm6) .image-embed[src$="#invert"] img {
+    filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(1.03);
+}
+body.theme-dark.ll-dim-images :is(.markdown-rendered, .markdown-source-view.mod-cm6) .image-embed[src$="#invert"] img:hover {
+    filter: invert(1) hue-rotate(180deg);
 }
 
 .markdown-preview-view.wide,

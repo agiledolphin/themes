@@ -82,7 +82,7 @@
 
 | Obsidian | 版本 |
 |----------|------|
-| Lamplit（含十二套配色） | 1.13.5 |
+| Lamplit（含十二套配色） | 1.13.6 |
 
 | Typora（Lamplit + 配色，文件 `lamplit-<配色>-<变体>.css`） | 版本 |
 |--------|------|
@@ -586,6 +586,11 @@ Typora 1.14.15 无法用调试端口自动检查（不接受 `--remote-debugging
 
 - Obsidian 1.15 将 Live Preview 中的本地与外链图片改为行内 `.cm-line > .image-embed`（且容器为 `width: fit-content`）；补充 `.cm-line:has(> .image-embed) { text-align: center; }` 与 `.cm-content > .image-embed { margin-inline: auto; }`，修复 `cssclasses: [center-images]` 在实时预览下不居中的问题
 - Typora 无变更，不升版本
+
+### 修复 — `ll-dim-images` 兼容 Obsidian 1.16 绘图 `#invert` 反色（2026-12-23，Lamplit 1.13.6）
+
+- Obsidian 1.16.0 为内置绘图工具新增 `.theme-dark .internal-embed.image-embed[src$="#invert"] img { filter: invert(1) hue-rotate(180deg); }`；调整 `ll-dim-images` 排除 `img[src$="#invert"]` 并为 `.image-embed[src$="#invert"] img` 保留反色叠加柔光（悬停恢复纯反色，不再闪白）
+- 核查 Obsidian 1.16.0–1.16.2 的内置日期选择器（`--date-picker-*`）、大型表格性能改动、命令面板与移动端原生界面，均自动兼容，`minAppVersion` 保持 `1.15.0`；Typora 无变更，不升版本
 
 ---
 
